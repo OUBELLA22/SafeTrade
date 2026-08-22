@@ -18,7 +18,7 @@ function renderHomePage() {
             </div>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <div class="hero-stat-num">🛡️</div>
+                    <div class="hero-stat-num"><img src="images/logo.svg" alt="" style="height:36px;width:36px;"></div>
                     <div class="hero-stat-label">Escrow Protected</div>
                 </div>
                 <div class="hero-stat">

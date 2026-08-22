@@ -550,10 +550,13 @@ input[type="file"] {
     overflow: hidden;
 }
 .hero::after {
-    content: '🛡️';
+    content: '';
     position: absolute;
-    right: -20px; bottom: -30px;
-    font-size: 12rem;
+    right: -40px; bottom: -40px;
+    width: 200px;
+    height: 200px;
+    background: url('images/logo.svg') no-repeat center;
+    background-size: contain;
     opacity: 0.08;
 }
 .hero h1 { color: #fff; font-size: 2.75rem; margin-bottom: 1rem; }
