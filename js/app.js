@@ -100,12 +100,12 @@ async function loadKYCStatus() {
 
         const status = data.status || data.kycLevel || 'none';
         const statusInfo = {
-            'none': { badge: 'badge-neutral', icon: '⚪', text: 'Not Verified', showForm: true },
-            'pending': { badge: 'badge-pending', icon: '🟡', text: 'Pending Review', showForm: false },
-            'basic': { badge: 'badge-active', icon: '🟢', text: 'Basic Verified', showForm: true },
-            'verified': { badge: 'badge-completed', icon: '✅', text: 'Fully Verified', showForm: false },
-            'trusted': { badge: 'badge-completed', icon: '🏆', text: 'Trusted', showForm: false },
-            'rejected': { badge: 'badge-disputed', icon: '❌', text: 'Rejected', showForm: true },
+            'none': { badge: 'badge-neutral', icon: '', text: 'Not Verified', showForm: true },
+            'pending': { badge: 'badge-pending', icon: '', text: 'Pending Review', showForm: false },
+            'basic': { badge: 'badge-active', icon: '', text: 'Basic Verified', showForm: true },
+            'verified': { badge: 'badge-completed', icon: '', text: 'Fully Verified', showForm: false },
+            'trusted': { badge: 'badge-completed', icon: '', text: 'Trusted', showForm: false },
+            'rejected': { badge: 'badge-disputed', icon: '', text: 'Rejected', showForm: true },
         };
 
         const info = statusInfo[status] || statusInfo['none'];
@@ -122,13 +122,13 @@ async function loadKYCStatus() {
                     </div>
                     ${data.rejectionReason ? `
                         <div class="alert alert-danger">
-                            <span class="alert-icon">❌</span>
+                            <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                             <div><strong>Rejection Reason:</strong> ${escapeHtml(data.rejectionReason)}</div>
                         </div>
                     ` : ''}
                     ${status === 'pending' ? `
                         <div class="alert alert-warning">
-                            <span class="alert-icon">⏳</span>
+                            <span class="alert-icon"></span>
                             <div>Your KYC application is currently being reviewed. This typically takes 24-48 hours.</div>
                         </div>
                     ` : ''}
@@ -156,7 +156,7 @@ async function loadKYCStatus() {
     } catch (error) {
         document.getElementById('kycStatusSection').innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load KYC status. ${escapeHtml(error.message)}</div>
             </div>
         `;
@@ -257,7 +257,7 @@ async function loadProducts() {
         if (products.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <div class="empty-state-icon">🔍</div>
+                    <div class="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
                     <h3>No Products Found</h3>
                     <p>Try adjusting your filters or search terms.</p>
                     <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
@@ -296,7 +296,7 @@ async function loadProducts() {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load products: ${escapeHtml(error.message)}</div>
             </div>
         `;
@@ -371,7 +371,7 @@ async function loadProductDetail(productId) {
                         <div class="card mb-2">
                             <div class="card-body text-center">
                                 <div class="escrow-box">
-                                    <div class="escrow-box-header">🔒 Escrow Protected</div>
+                                    <div class="escrow-box-header"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Escrow Protected</div>
                                     <p class="fs-sm text-muted">Your payment is held safely until you confirm the product works</p>
                                 </div>
                                 ${api.isAuthenticated() ? `
@@ -390,7 +390,7 @@ async function loadProductDetail(productId) {
                         <div class="card mb-2">
                             <div class="card-body">
                                 <div class="alert alert-info mb-0">
-                                    <span class="alert-icon">ℹ️</span>
+                                    <span class="alert-icon"></span>
                                     <div>This is your product listing.</div>
                                 </div>
                             </div>
@@ -434,7 +434,7 @@ async function loadProductDetail(productId) {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load product: ${escapeHtml(error.message)}</div>
             </div>
             <button class="btn btn-secondary mt-2" onclick="navigate('marketplace')">← Back to Marketplace</button>
@@ -602,7 +602,7 @@ function showCategoryQuestions() {
         container.classList.remove('hidden');
         container.innerHTML = `
             <div class="alert alert-info">
-                <span class="alert-icon">💡</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
                 <div><strong>Category-Specific Details:</strong> Consider including this information in your description for ${getCategoryName(category)} products:</div>
             </div>
             <ul style="list-style: disc; padding-left: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
@@ -633,7 +633,7 @@ async function loadMyProducts() {
         if (products.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <div class="empty-state-icon">📦</div>
+                    <div class="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></div>
                     <h3>No Products Yet</h3>
                     <p>You haven't listed any products. Start selling today!</p>
                     <button class="btn btn-primary" onclick="navigate('sell')">List Your First Product</button>
@@ -675,7 +675,7 @@ async function loadMyProducts() {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load products: ${escapeHtml(error.message)}</div>
             </div>
         `;
@@ -703,7 +703,7 @@ async function loadTransactions() {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load transactions: ${escapeHtml(error.message)}</div>
             </div>
         `;
@@ -740,7 +740,7 @@ function renderTransactionsList(transactions) {
     if (transactions.length === 0) {
         container.innerHTML = `
             <div class="empty-state">
-                <div class="empty-state-icon">💰</div>
+                <div class="empty-state-icon"></div>
                 <h3>No Transactions</h3>
                 <p>You don't have any transactions yet.</p>
                 <button class="btn btn-primary" onclick="navigate('marketplace')">Browse Marketplace</button>
@@ -804,7 +804,7 @@ async function loadTransactionDetail(transactionId) {
                 <div>
                     <!-- Escrow Status -->
                     <div class="escrow-box">
-                        <div class="escrow-box-header">🔒 Escrow Transaction</div>
+                        <div class="escrow-box-header"> Escrow Transaction</div>
                         <div class="escrow-amount">${formatPrice(tx.amount || tx.price)}</div>
                         <div class="escrow-details">
                             <div>
@@ -813,7 +813,7 @@ async function loadTransactionDetail(transactionId) {
                             </div>
                             <div>
                                 <div class="escrow-detail-label">Your Role</div>
-                                <div class="escrow-detail-value">${isBuyer ? '🛒 Buyer' : '💰 Seller'}</div>
+                                <div class="escrow-detail-value">${isBuyer ? 'Buyer' : ' Seller'}</div>
                             </div>
                             <div>
                                 <div class="escrow-detail-label">Created</div>
@@ -851,26 +851,26 @@ async function loadTransactionDetail(transactionId) {
                     <div class="card mb-2">
                         <div class="card-body">
                             ${tx.status === 'pending_payment' && isBuyer ? `
-                                <button class="btn btn-primary btn-block" onclick="handlePayTransaction('${transactionId}')">💳 Complete Payment</button>
+                                <button class="btn btn-primary btn-block" onclick="handlePayTransaction('${transactionId}')">Complete Payment</button>
                             ` : ''}
                             ${tx.status === 'paid' && isSeller ? `
-                                <button class="btn btn-primary btn-block" onclick="handleDeliver('${transactionId}')">📦 Deliver Product</button>
+                                <button class="btn btn-primary btn-block" onclick="handleDeliver('${transactionId}')">Deliver Product</button>
                             ` : ''}
                             ${(tx.status === 'delivered' || tx.status === 'testing') && isBuyer ? `
                                 <div class="flex gap-1">
-                                    <button class="btn btn-success flex-1" onclick="handleConfirmReceipt('${transactionId}')">✅ Confirm Receipt</button>
-                                    <button class="btn btn-danger flex-1" onclick="handleOpenDispute('${transactionId}')">⚠️ Open Dispute</button>
+                                    <button class="btn btn-success flex-1" onclick="handleConfirmReceipt('${transactionId}')">Confirm Receipt</button>
+                                    <button class="btn btn-danger flex-1" onclick="handleOpenDispute('${transactionId}')">Open Dispute</button>
                                 </div>
                             ` : ''}
                             ${tx.status === 'disputed' ? `
                                 <div class="alert alert-warning mb-0">
-                                    <span class="alert-icon">⚖️</span>
+                                    <span class="alert-icon"></span>
                                     <div>This transaction is under dispute. An admin will review and resolve it.</div>
                                 </div>
                             ` : ''}
                             ${tx.status === 'completed' ? `
                                 <div class="alert alert-success mb-0">
-                                    <span class="alert-icon">✅</span>
+                                    <span class="alert-icon"></span>
                                     <div>Transaction completed successfully! Funds have been released.</div>
                                 </div>
                             ` : ''}
@@ -891,7 +891,7 @@ async function loadTransactionDetail(transactionId) {
                 <div>
                     <!-- Chat -->
                     <div class="chat-container">
-                        <div class="chat-header">💬 Transaction Chat</div>
+                        <div class="chat-header">Transaction Chat</div>
                         <div class="chat-messages" id="chatMessages">
                             <div class="loading-spinner"><div class="spinner spinner-sm"></div></div>
                         </div>
@@ -909,7 +909,7 @@ async function loadTransactionDetail(transactionId) {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load transaction: ${escapeHtml(error.message)}</div>
             </div>
             <button class="btn btn-secondary mt-2" onclick="navigate('transactions')">← Back</button>
@@ -993,7 +993,7 @@ async function handleConfirmReceipt(transactionId) {
 async function handleOpenDispute(transactionId) {
     openModal('Open Dispute', `
         <div class="alert alert-warning mb-2">
-            <span class="alert-icon">⚠️</span>
+            <span class="alert-icon"></span>
             <div>Only open a dispute if the product does not work as described. False disputes may affect your trust score.</div>
         </div>
         <form onsubmit="submitDispute(event, '${transactionId}')">
@@ -1113,28 +1113,28 @@ async function loadDashboard() {
             <!-- Stats Grid -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon">💰</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-info">
                         <div class="stat-value">${transactions.length}</div>
                         <div class="stat-label">Total Transactions</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--success-light);">🛒</div>
+                    <div class="stat-icon" style="background: var(--success-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${buyerTx.length}</div>
                         <div class="stat-label">Purchases</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--warning-light);">📦</div>
+                    <div class="stat-icon" style="background: var(--warning-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${sellerTx.length}</div>
                         <div class="stat-label">Sales</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--info-light);">⏳</div>
+                    <div class="stat-icon" style="background: var(--info-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${activeTx.length}</div>
                         <div class="stat-label">Active Transactions</div>
@@ -1163,7 +1163,7 @@ async function loadDashboard() {
                         </div>
                         ${profile.kycLevel === 'none' ? `
                             <div class="alert alert-warning mt-2 mb-0">
-                                <span class="alert-icon">⚠️</span>
+                                <span class="alert-icon"></span>
                                 <div>Complete <a href="#" onclick="navigate('kyc'); return false;">KYC verification</a> to unlock full features.</div>
                             </div>
                         ` : ''}
@@ -1197,10 +1197,10 @@ async function loadDashboard() {
                 <div class="card-header">Quick Actions</div>
                 <div class="card-body">
                     <div class="flex gap-1 flex-wrap">
-                        <button class="btn btn-primary" onclick="navigate('marketplace')">🛒 Browse Marketplace</button>
-                        <button class="btn btn-success" onclick="navigate('sell')">➕ Sell Product</button>
-                        <button class="btn btn-outline" onclick="navigate('my-products')">📦 My Products</button>
-                        <button class="btn btn-secondary" onclick="navigate('profile')">👤 Edit Profile</button>
+                        <button class="btn btn-primary" onclick="navigate('marketplace')">Browse Marketplace</button>
+                        <button class="btn btn-success" onclick="navigate('sell')">+ Sell Product</button>
+                        <button class="btn btn-outline" onclick="navigate('my-products')">My Products</button>
+                        <button class="btn btn-secondary" onclick="navigate('profile')">Edit Profile</button>
                     </div>
                 </div>
             </div>
@@ -1208,7 +1208,7 @@ async function loadDashboard() {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load dashboard: ${escapeHtml(error.message)}</div>
             </div>
         `;
@@ -1233,7 +1233,7 @@ async function loadNotifications() {
         if (notifications.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <div class="empty-state-icon">🔔</div>
+                    <div class="empty-state-icon"></div>
                     <h3>No Notifications</h3>
                     <p>You're all caught up! New notifications will appear here.</p>
                 </div>
@@ -1257,7 +1257,7 @@ async function loadNotifications() {
     } catch (error) {
         container.innerHTML = `
             <div class="alert alert-danger">
-                <span class="alert-icon">❌</span>
+                <span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>Failed to load notifications: ${escapeHtml(error.message)}</div>
             </div>
         `;
@@ -1377,28 +1377,28 @@ async function loadAdminStats() {
         container.innerHTML = `
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon">👥</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-info">
                         <div class="stat-value">${stats.totalUsers || 0}</div>
                         <div class="stat-label">Total Users</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--success-light);">📦</div>
+                    <div class="stat-icon" style="background: var(--success-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${stats.totalProducts || 0}</div>
                         <div class="stat-label">Products</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--warning-light);">💰</div>
+                    <div class="stat-icon" style="background: var(--warning-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${stats.totalTransactions || 0}</div>
                         <div class="stat-label">Transactions</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--danger-light);">⚖️</div>
+                    <div class="stat-icon" style="background: var(--danger-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${stats.activeDisputes || 0}</div>
                         <div class="stat-label">Active Disputes</div>
@@ -1407,21 +1407,21 @@ async function loadAdminStats() {
             </div>
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--info-light);">✅</div>
+                    <div class="stat-icon" style="background: var(--info-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${stats.pendingKYC || 0}</div>
                         <div class="stat-label">Pending KYC</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: #e0e7ff;">💵</div>
+                    <div class="stat-icon" style="background: #e0e7ff;"></div>
                     <div class="stat-info">
                         <div class="stat-value">${formatPrice(stats.totalEscrow || 0)}</div>
                         <div class="stat-label">In Escrow</div>
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--success-light);">📈</div>
+                    <div class="stat-icon" style="background: var(--success-light);"></div>
                     <div class="stat-info">
                         <div class="stat-value">${formatPrice(stats.totalRevenue || 0)}</div>
                         <div class="stat-label">Platform Revenue</div>
@@ -1430,7 +1430,7 @@ async function loadAdminStats() {
             </div>
         `;
     } catch (error) {
-        container.innerHTML = `<div class="alert alert-danger"><span class="alert-icon">❌</span><div>Failed to load stats: ${escapeHtml(error.message)}</div></div>`;
+        container.innerHTML = `<div class="alert alert-danger"><span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><div>Failed to load stats: ${escapeHtml(error.message)}</div></div>`;
     }
 }
 
@@ -1446,7 +1446,7 @@ async function loadAdminKYC() {
         const requests = data.requests || data || [];
 
         if (requests.length === 0) {
-            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><h3>No Pending Reviews</h3><p>All KYC requests have been reviewed.</p></div>';
+            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><h3>No Pending Reviews</h3><p>All KYC requests have been reviewed.</p></div>';
             return;
         }
 
@@ -1484,7 +1484,7 @@ async function loadAdminKYC() {
             </div>
         `;
     } catch (error) {
-        container.innerHTML = `<div class="alert alert-danger"><span class="alert-icon">❌</span><div>Failed to load KYC requests: ${escapeHtml(error.message)}</div></div>`;
+        container.innerHTML = `<div class="alert alert-danger"><span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><div>Failed to load KYC requests: ${escapeHtml(error.message)}</div></div>`;
     }
 }
 
@@ -1500,7 +1500,7 @@ async function loadAdminDisputes() {
         const disputes = data.disputes || data || [];
 
         if (disputes.length === 0) {
-            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚖️</div><h3>No Active Disputes</h3><p>All disputes have been resolved.</p></div>';
+            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><h3>No Active Disputes</h3><p>All disputes have been resolved.</p></div>';
             return;
         }
 
@@ -1537,7 +1537,7 @@ async function loadAdminDisputes() {
             </div>
         `;
     } catch (error) {
-        container.innerHTML = `<div class="alert alert-danger"><span class="alert-icon">❌</span><div>Failed to load disputes: ${escapeHtml(error.message)}</div></div>`;
+        container.innerHTML = `<div class="alert alert-danger"><span class="alert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><div>Failed to load disputes: ${escapeHtml(error.message)}</div></div>`;
     }
 }
 

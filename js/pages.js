@@ -17,15 +17,15 @@ function renderHomePage() {
             </div>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <div class="hero-stat-num"><i class="lucide-shield-check" style="font-size:2rem;"></i></div>
+                    <div class="hero-stat-num">${icon("shield", 32)}</div>
                     <div class="hero-stat-label">Escrow Protected</div>
                 </div>
                 <div class="hero-stat">
-                    <div class="hero-stat-num"><i class="lucide-zap" style="font-size:2rem;"></i></div>
+                    <div class="hero-stat-num">${icon("zap", 32)}</div>
                     <div class="hero-stat-label">Instant Delivery</div>
                 </div>
                 <div class="hero-stat">
-                    <div class="hero-stat-num"><i class="lucide-badge-check" style="font-size:2rem;"></i></div>
+                    <div class="hero-stat-num">${icon("badgeCheck", 32)}</div>
                     <div class="hero-stat-label">Verified Sellers</div>
                 </div>
             </div>
@@ -36,32 +36,32 @@ function renderHomePage() {
             <p class="section-subtitle">The most secure way to buy and sell digital products in Morocco</p>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="lucide-lock"></i></div>
+                    <div class="feature-icon">${icon("lock")}</div>
                     <h3>Escrow Protection</h3>
                     <p>Funds are held securely until the buyer confirms the product works as described.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="lucide-shield-check"></i></div>
+                    <div class="feature-icon">${icon("shield")}</div>
                     <h3>KYC Verified Sellers</h3>
                     <p>All sellers are identity-verified with multi-level KYC to ensure accountability.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="lucide-clipboard-check"></i></div>
+                    <div class="feature-icon">${icon("clipboard")}</div>
                     <h3>Verification Questions</h3>
                     <p>Buyers can ask verification questions before purchasing to confirm product authenticity.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="lucide-scale"></i></div>
+                    <div class="feature-icon">${icon("scale")}</div>
                     <h3>Fair Dispute Resolution</h3>
                     <p>Independent mediation for disputes with transparent evidence-based decisions.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="lucide-clock"></i></div>
+                    <div class="feature-icon">${icon("clock")}</div>
                     <h3>Testing Period</h3>
                     <p>48-hour testing window for buyers to verify digital products before releasing funds.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="lucide-landmark"></i></div>
+                    <div class="feature-icon">${icon("landmark")}</div>
                     <h3>Legal Compliance</h3>
                     <p>Fully compliant with Moroccan consumer protection and e-commerce laws.</p>
                 </div>
@@ -103,35 +103,35 @@ function renderHomePage() {
             <p class="section-subtitle">Find exactly what you're looking for</p>
             <div class="categories-grid">
                 <div class="category-card" onclick="navigate('marketplace', {category: 'software'})">
-                    <div class="category-icon"><i class="lucide-monitor"></i></div>
+                    <div class="category-icon">${icon("monitor")}</div>
                     <h4>Software</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'ebooks'})">
-                    <div class="category-icon"><i class="lucide-book-open"></i></div>
+                    <div class="category-icon">${icon("bookOpen")}</div>
                     <h4>E-Books</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'courses'})">
-                    <div class="category-icon"><i class="lucide-graduation-cap"></i></div>
+                    <div class="category-icon">${icon("graduationCap")}</div>
                     <h4>Courses</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'templates'})">
-                    <div class="category-icon"><i class="lucide-palette"></i></div>
+                    <div class="category-icon">${icon("palette")}</div>
                     <h4>Templates</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'graphics'})">
-                    <div class="category-icon"><i class="lucide-image"></i></div>
+                    <div class="category-icon">${icon("image")}</div>
                     <h4>Graphics</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'plugins'})">
-                    <div class="category-icon"><i class="lucide-plug"></i></div>
+                    <div class="category-icon">${icon("plug")}</div>
                     <h4>Plugins</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'scripts'})">
-                    <div class="category-icon"><i class="lucide-file-code"></i></div>
+                    <div class="category-icon">${icon("fileCode")}</div>
                     <h4>Scripts</h4>
                 </div>
                 <div class="category-card" onclick="navigate('marketplace', {category: 'services'})">
-                    <div class="category-icon"><i class="lucide-zap"></i></div>
+                    <div class="category-icon">${icon("zap")}</div>
                     <h4>Services</h4>
                 </div>
             </div>
@@ -296,7 +296,7 @@ function renderKYCPage() {
         </div>
 
         <div class="alert alert-info">
-            <span class="alert-icon"><i class="lucide-info"></i></span>
+            <span class="alert-icon">${icon("info")}</span>
             <div>
                 <strong>Why Verify?</strong> KYC verification builds trust, increases your transaction limits, 
                 and is required for selling products. Compliant with Moroccan Law 09-08 (Data Protection).
@@ -389,7 +389,7 @@ function renderSellPage() {
         </div>
 
         <div class="alert alert-info">
-            <span class="alert-icon"><i class="lucide-info"></i></span>
+            <span class="alert-icon">${icon("info")}</span>
             <div><strong>Seller Requirements:</strong> You must have KYC verification to list products.</div>
         </div>
 

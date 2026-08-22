@@ -131,10 +131,10 @@ function requireAuth() {
 function showToast(message, type = 'info', duration = 4000) {
     const container = document.getElementById('toastContainer');
     const icons = {
-        success: '✅',
-        error: '❌',
-        warning: '⚠️',
-        info: 'ℹ️',
+        success: icon('check'),
+        error: icon('x'),
+        warning: icon('alertTriangle'),
+        info: icon('info'),
     };
     const titles = {
         success: 'Success',
@@ -304,7 +304,7 @@ function updateNavActive(page) {
 function render404Page() {
     return `
         <div class="empty-state">
-            <div class="empty-state-icon">🔍</div>
+            <div class="empty-state-icon">${icon("search", 48)}</div>
             <h3>Page Not Found</h3>
             <p>The page you're looking for doesn't exist.</p>
             <button class="btn btn-primary" onclick="navigate('home')">Go Home</button>
@@ -413,21 +413,21 @@ function getCategoryName(category) {
  */
 function getCategoryIcon(category) {
     const icons = {
-        'software': '<i class="lucide-monitor"></i>',
-        'ebooks': '<i class="lucide-book-open"></i>',
-        'courses': '<i class="lucide-graduation-cap"></i>',
-        'templates': '<i class="lucide-palette"></i>',
-        'music': '<i class="lucide-music"></i>',
-        'graphics': '<i class="lucide-image"></i>',
-        'plugins': '<i class="lucide-plug"></i>',
-        'scripts': '<i class="lucide-file-code"></i>',
-        'games': '<i class="lucide-gamepad-2"></i>',
-        'services': '<i class="lucide-zap"></i>',
-        'accounts': '<i class="lucide-user"></i>',
-        'data': '<i class="lucide-database"></i>',
-        'other': '<i class="lucide-folder"></i>',
+        'software': icon('monitor', 48),
+        'ebooks': icon('bookOpen', 48),
+        'courses': icon('graduationCap', 48),
+        'templates': icon('palette', 48),
+        'music': icon('zap', 48),
+        'graphics': icon('image', 48),
+        'plugins': icon('plug', 48),
+        'scripts': icon('fileCode', 48),
+        'games': icon('gamepad', 48),
+        'services': icon('zap', 48),
+        'accounts': icon('user', 48),
+        'data': icon('folder', 48),
+        'other': icon('folder', 48),
     };
-    return icons[category] || '<i class="lucide-package"></i>';
+    return icons[category] || icon('package', 48);
 }
 
 /**
