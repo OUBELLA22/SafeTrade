@@ -1,0 +1,16 @@
+{
+  "name": "safetrade-backend",
+  "version": "1.0.0",
+  "description": "SafeTrade - Digital Product Escrow Marketplace (Zero Dependencies)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node -e \"import('./src/server.js').then(() => setTimeout(() => import('./test-api.js'), 1500))\""
+  },
+  "dependencies": {},
+  "keywords": ["escrow", "marketplace", "digital-products", "anti-scam"],
+  "author": "SafeTrade Team",
+  "license": "MIT"
+}
