@@ -391,43 +391,43 @@ function getStatusClass(status) {
  */
 function getCategoryName(category) {
     const categories = {
-        'software': '💻 Software & Tools',
-        'ebooks': '📚 E-Books & Guides',
-        'courses': '🎓 Online Courses',
-        'templates': '🎨 Templates & Designs',
-        'music': '🎵 Music & Audio',
-        'graphics': '🖼️ Graphics & Images',
-        'plugins': '🔌 Plugins & Extensions',
-        'scripts': '📜 Scripts & Code',
-        'games': '🎮 Games & Gaming',
-        'services': '⚡ Digital Services',
-        'accounts': '👤 Accounts & Subscriptions',
-        'data': '📊 Data & Databases',
-        'other': '📁 Other',
+        'software': 'Software & Tools',
+        'ebooks': 'E-Books & Guides',
+        'courses': 'Online Courses',
+        'templates': 'Templates & Designs',
+        'music': 'Music & Audio',
+        'graphics': 'Graphics & Images',
+        'plugins': 'Plugins & Extensions',
+        'scripts': 'Scripts & Code',
+        'games': 'Games & Gaming',
+        'services': 'Digital Services',
+        'accounts': 'Accounts & Subscriptions',
+        'data': 'Data & Databases',
+        'other': 'Other',
     };
     return categories[category] || category || 'Unknown';
 }
 
 /**
- * Get category icon
+ * Get category icon (Lucide icon class)
  */
 function getCategoryIcon(category) {
     const icons = {
-        'software': '💻',
-        'ebooks': '📚',
-        'courses': '🎓',
-        'templates': '🎨',
-        'music': '🎵',
-        'graphics': '🖼️',
-        'plugins': '🔌',
-        'scripts': '📜',
-        'games': '🎮',
-        'services': '⚡',
-        'accounts': '👤',
-        'data': '📊',
-        'other': '📁',
+        'software': '<i class="lucide-monitor"></i>',
+        'ebooks': '<i class="lucide-book-open"></i>',
+        'courses': '<i class="lucide-graduation-cap"></i>',
+        'templates': '<i class="lucide-palette"></i>',
+        'music': '<i class="lucide-music"></i>',
+        'graphics': '<i class="lucide-image"></i>',
+        'plugins': '<i class="lucide-plug"></i>',
+        'scripts': '<i class="lucide-file-code"></i>',
+        'games': '<i class="lucide-gamepad-2"></i>',
+        'services': '<i class="lucide-zap"></i>',
+        'accounts': '<i class="lucide-user"></i>',
+        'data': '<i class="lucide-database"></i>',
+        'other': '<i class="lucide-folder"></i>',
     };
-    return icons[category] || '📦';
+    return icons[category] || '<i class="lucide-package"></i>';
 }
 
 /**

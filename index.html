@@ -6,6 +6,7 @@
     <title>SafeTrade - Secure Digital Product Marketplace</title>
     <meta name="description" content="SafeTrade - Buy and sell digital products securely with escrow protection. Trusted marketplace compliant with Moroccan e-commerce laws.">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -34,22 +35,22 @@
                         <span class="nav-user-arrow">▼</span>
                     </button>
                     <div class="nav-dropdown hidden" id="userDropdown">
-                        <a href="#" onclick="navigate('dashboard'); toggleUserMenu(); return false;">📊 Dashboard</a>
-                        <a href="#" onclick="navigate('my-products'); toggleUserMenu(); return false;">📦 My Products</a>
-                        <a href="#" onclick="navigate('transactions'); toggleUserMenu(); return false;">💰 Transactions</a>
-                        <a href="#" onclick="navigate('notifications'); toggleUserMenu(); return false;">🔔 Notifications <span class="notification-badge hidden" id="notifBadge">0</span></a>
-                        <a href="#" onclick="navigate('kyc'); toggleUserMenu(); return false;">✅ KYC Verification</a>
-                        <a href="#" onclick="navigate('sell'); toggleUserMenu(); return false;">➕ Sell Product</a>
-                        <a href="#" onclick="navigate('profile'); toggleUserMenu(); return false;">👤 Profile</a>
+                        <a href="#" onclick="navigate('dashboard'); toggleUserMenu(); return false;"><i class="lucide-layout-dashboard"></i> Dashboard</a>
+                        <a href="#" onclick="navigate('my-products'); toggleUserMenu(); return false;"><i class="lucide-package"></i> My Products</a>
+                        <a href="#" onclick="navigate('transactions'); toggleUserMenu(); return false;"><i class="lucide-wallet"></i> Transactions</a>
+                        <a href="#" onclick="navigate('notifications'); toggleUserMenu(); return false;"><i class="lucide-bell"></i> Notifications <span class="notification-badge hidden" id="notifBadge">0</span></a>
+                        <a href="#" onclick="navigate('kyc'); toggleUserMenu(); return false;"><i class="lucide-badge-check"></i> KYC Verification</a>
+                        <a href="#" onclick="navigate('sell'); toggleUserMenu(); return false;"><i class="lucide-plus-circle"></i> Sell Product</a>
+                        <a href="#" onclick="navigate('profile'); toggleUserMenu(); return false;"><i class="lucide-user"></i> Profile</a>
                         <div class="dropdown-divider"></div>
-                        <a href="#" class="nav-admin-link hidden" id="adminLink" onclick="navigate('admin'); toggleUserMenu(); return false;">⚙️ Admin Panel</a>
-                        <a href="#" onclick="logout(); return false;" class="text-danger">🚪 Logout</a>
+                        <a href="#" class="nav-admin-link hidden" id="adminLink" onclick="navigate('admin'); toggleUserMenu(); return false;"><i class="lucide-settings"></i> Admin Panel</a>
+                        <a href="#" onclick="logout(); return false;" class="text-danger"><i class="lucide-log-out"></i> Logout</a>
                     </div>
                 </div>
             </div>
 
             <!-- Mobile Menu Toggle -->
-            <button class="nav-mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()">☰</button>
+            <button class="nav-mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()"><i class="lucide-menu"></i></button>
         </div>
     </nav>
 

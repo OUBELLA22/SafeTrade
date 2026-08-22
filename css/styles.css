@@ -49,6 +49,28 @@
     --transition: 0.2s ease;
 }
 
+/* ---------- Lucide Icons ---------- */
+[class^="lucide-"], [class*=" lucide-"] {
+    font-size: 1.2em;
+    vertical-align: middle;
+    display: inline-block;
+}
+.feature-icon [class^="lucide-"] {
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+.category-icon [class^="lucide-"] {
+    font-size: 2rem;
+    color: var(--primary);
+}
+.nav-dropdown a [class^="lucide-"] {
+    font-size: 1rem;
+    opacity: 0.7;
+}
+.alert-icon [class^="lucide-"] {
+    font-size: 1.15rem;
+}
+
 /* ---------- Reset & Base ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
